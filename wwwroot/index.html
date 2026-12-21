@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Contoso Pizza</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            text-align: center;
+            background: #3a3a8c;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .shine {
+            font-size: 55px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #ff5722, #ffc107, #ff5722, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 2s linear infinite, blink 1s infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        #pizzas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .pizza {
+            background: white;
+            width: 260px;
+            padding: 0 0 20px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+
+            .pizza:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 30px rgba(255,87,34,0.2);
+            }
+
+        .pizza-img {
+            font-size: 80px;
+            background: #fff3e0;
+            padding: 20px 0;
+        }
+
+        .pizza h3 {
+            font-size: 22px;
+            margin: 15px 0 5px 0;
+        }
+
+        .pizza p {
+            color: #777;
+            font-size: 14px;
+            padding: 0 15px;
+            min-height: 35px;
+        }
+
+        .price {
+            font-size: 22px;
+            color: #2e7d32;
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #ff5722;
+            color: cornflowerblue;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+            button:hover {
+                background: #e64a19;
+            }
+    </style>
+</head>
+<body>
+    <h1 class="shine">🍕 Contoso Pizza 🍕</h1>
+    <p class="subtitle">Fresh • Hot • Delicious - Best Pizza in Town!</p>
+    <div id="pizzas">Loading...</div>
+
+    <script>
+                fetch('/api/pizzas')
+                    .then(res => res.json())
+                    .then(data => {
+                        let html = '';
+                        data.forEach(p => {
+                            html += `<div class="pizza">
+                                <div class="pizza-img">🍕</div>
+                                <h3>${p.name}</h3>
+                                <p>${p.description}</p>
+                                <span class="price">₹${p.price}</span>
+                                <button onclick="alert('Added ${p.name}')">Add to Cart 🛒</button>
+                            </div>`;
+                        });
+                        document.getElementById('pizzas').innerHTML = html;
+                    });
+    </script>
+</body>
+</html>

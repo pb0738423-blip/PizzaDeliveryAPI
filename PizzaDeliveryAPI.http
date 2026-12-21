@@ -1,0 +1,6 @@
+@PizzaDeliveryAPI_HostAddress = https://localhost:7022
+
+GET {{PizzaDeliveryAPI_HostAddress}}/api/Pizzas
+Accept: application/json
+
+###
